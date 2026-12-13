@@ -3,19 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Internet Check</title>
+    <meta name="description" content="A small live connection dashboard: online or offline, response time in milliseconds, and the last five checks.">
+    <title>Internet Checker - Connection Status</title>
     <link rel="stylesheet" href="internet-check.css">
 </head>
 <body>
-    <div class="container">
-        <h2 class="title">Offline now</h2>
-        <ul>
-            <li>Checking the connection</li>
-            <li>Checking the proxy and firewall</li>
-            <li>Running Windows Network Dignostics</li>
-        </ul>
-        <button class="reload">Reload</button>
-    </div>
+    <main class="dashboard">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <path d="M5 16v2.5"></path>
+                        <path d="M10 12v6.5"></path>
+                        <path d="M15 8v10.5"></path>
+                        <path d="M20 4v14.5"></path>
+                    </svg>
+                </span>
+                <div class="brand-text">
+                    <h1>Internet Checker</h1>
+                    <p class="brand-sub">Connection status dashboard</p>
+                </div>
+            </div>
+            <span class="pill">
+                <span class="pill-dot" aria-hidden="true"></span>
+                Auto-check every 15s
+            </span>
+        </header>
+
+        <section class="card status-card" id="status-card" data-state="checking" aria-live="polite">
+            <div class="status-main">
+                <div class="status-head">
+                    <span class="dot" aria-hidden="true"></span>
+                    <h2 class="status-title" id="status-title">Checking</h2>
+                </div>
+                <p class="status-note" id="status-note">Testing the connection.</p>
+            </div>
+
+            <dl class="stats">
+                <div class="stat">
+                    <dt>Latency</dt>
+                    <dd id="latency">n/a</dd>
+                </div>
+                <div class="stat">
+                    <dt>Last check</dt>
+                    <dd id="last-check">n/a</dd>
+                </div>
+            </dl>
+
+            <div class="trend">
+                <div class="trend-head">
+                    <span>Response time</span>
+                    <span class="trend-sub">last 5 checks</span>
+                </div>
+                <div class="chart-wrap">
+                    <svg class="chart" id="chart" viewBox="0 0 320 66" preserveAspectRatio="none" aria-hidden="true">
+                        <g id="chart-bars"></g>
+                        <g id="chart-labels"></g>
+                    </svg>
+                    <p class="chart-empty" id="chart-empty">Waiting for the first check.</p>
+                </div>
+                <p class="trend-foot" id="trend-foot"></p>
+            </div>
+        </section>
+
+        <section class="card history-card">
+            <div class="card-head">
+                <h3>Recent checks</h3>
+                <span class="card-hint">newest first</span>
+            </div>
+            <ol class="history" id="history">
+                <li class="history-empty">No checks yet.</li>
+            </ol>
+        </section>
+
+        <section class="card offline-card" id="offline-card" hidden>
+            <div class="card-head">
+                <h3>Try these</h3>
+            </div>
+            <ul class="tips">
+                <li>Checking the connection</li>
+                <li>Checking the proxy and firewall</li>
+                <li>Running Windows Network Diagnostics</li>
+            </ul>
+            <button class="reload" id="reload" type="button">Reload</button>
+        </section>
+
+        <footer class="foot">Vanilla HTML, CSS and JavaScript. No libraries, no build step.</footer>
+    </main>
+
+    <noscript>
+        <p class="noscript">This page needs JavaScript to test the connection.</p>
+    </noscript>
+
     <script src="internet-check.js"></script>
 </body>
 </html>
